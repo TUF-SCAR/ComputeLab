@@ -1,0 +1,9 @@
+dist
+node_modules
+.cache
+playwright-report
+test-results
+.env
+.env.*
+package-lock.json
+LICENSE
