@@ -2,14 +2,16 @@
 
 ## Foundation
 
-The V1 foundation covers the application shell, four laboratory descriptions, account and settings pages, learning dashboard, saved experiment records, Supabase persistence, security verification, and static hosting configuration. The project targets completion before January 1, 2027 and uses free-tier infrastructure.
+V1 provides the application shell, four laboratory descriptions, account and settings pages, learning dashboard, saved experiment records, Supabase persistence, security verification, and a deployed Render Static Site. The project targets an initial release before January 1, 2027 with minimal recurring maintenance.
 
-## Laboratory phases
+## V2 laboratory planning
 
-1. Research maintained open-source implementations for the four committed laboratories. Record source URLs, revision, license, algorithm or model, known limits, and tests in the research register.
-2. Define the learning objectives, supported input boundaries, and technical correctness tests for each initial experiment.
-3. Build and verify the isolated engines for algorithms and data structures, programming execution, SQL, and digital circuits. Wire an experiment into the registry once it is usable and technically verified.
-4. Connect progress checkpoints, quiz attempts, and opt-in saving. Exercise keyboard controls and mobile layouts with actual experiment inputs.
-5. Confirm live Auth email delivery and redirects, perform a release review, and deploy the frontend when authorized.
+Technical discovery is recorded in the [research overview](research/overview.md) and [reference register](references.md). The [implementation plan](research/implementation-plan.md) defines the proposed schedule, release gates and decisions for the owner.
 
-Further laboratories and an administrator dashboard remain future scope. No new subjects are listed as available in V1.
+1. Build the deterministic array and search slice first. Develop the real browser SQLite workflow and the headless digital circuit model in parallel where team availability allows.
+2. Validate the programming runner boundary early. Editable Python depends on verified isolation and mobile recovery. C is the next programming-language priority.
+3. Integrate working experiments with registered objectives, guest support, explicit saves and scoped progress. Exercise keyboard and mobile behavior on the implemented workspaces.
+4. Finalize the minimum release, review licenses and performance, and deploy after approval. Use the December 31 contingency for fixes, not new scope.
+5. Schedule the deferred [UI and UX backlog](research/deferred-ui-ux.md) after functional workspaces stabilize.
+
+Additional laboratories and an administrator dashboard remain future scope.
