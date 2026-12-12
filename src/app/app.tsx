@@ -20,6 +20,9 @@ const Labs = lazy(() =>
   import('../labs/pages').then((module) => ({ default: module.Laboratories })),
 )
 const Lab = lazy(() => import('../labs/pages').then((module) => ({ default: module.Laboratory })))
+const AlgorithmExperiment = lazy(() =>
+  import('../labs/algorithms/page').then((module) => ({ default: module.AlgorithmExperiment })),
+)
 const About = lazy(() => import('../labs/pages').then((module) => ({ default: module.About })))
 const NotFound = lazy(() =>
   import('../labs/pages').then((module) => ({ default: module.NotFound })),
@@ -166,6 +169,10 @@ function Shell() {
                   <Route index element={<Home />} />
                   <Route path="laboratories" element={<Labs />} />
                   <Route path="laboratories/:labId" element={<Lab />} />
+                  <Route
+                    path="laboratories/algorithms/:experimentId"
+                    element={<AlgorithmExperiment />}
+                  />
                   <Route path="about" element={<About />} />
                   <Route path="login" element={<AuthForm key="login" mode="login" />} />
                   <Route

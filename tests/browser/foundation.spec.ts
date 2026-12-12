@@ -1,97 +1,9 @@
 import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
 import { missingConfigUrl } from '../../playwright.config'
 
-const api = 'https://computelab-test.supabase.co/**'
-const user = {
-  id: 'b9a73cf3-2844-4df7-8b0d-561606cc16fd',
-  email: 'student@example.invalid',
-  aud: 'authenticated',
-  role: 'authenticated',
-  user_metadata: {},
-  app_metadata: {},
-  created_at: '2026-01-01T00:00:00Z',
-}
-const password = 'test-value-123456'
+import { mockApi, signIn, user, password } from './mock-api'
+
 const resetPassword = 'new-test-value-123456'
-
-function token() {
-  const exp = Math.floor(Date.now() / 1000) + 3600
-  const encoded = Buffer.from(
-    JSON.stringify({ exp, sub: user.id, role: 'authenticated' }),
-  ).toString('base64url')
-  return {
-    access_token: 'eyJhbGciOiJIUzI1NiJ9.' + encoded + '.dGVzdA',
-    refresh_token: 'mock-refresh-token',
-    expires_in: 3600,
-    expires_at: exp,
-    token_type: 'bearer',
-    user,
-  }
-}
-
-async function mockApi(page: Page, { dashboardError = false } = {}) {
-  let profile = 'Student'
-  let theme = 'system'
-  const calls: { path: string; payload: Record<string, unknown>; query: URLSearchParams }[] = []
-  await page.route(api, async (route) => {
-    const request = route.request()
-    const url = new URL(request.url())
-    const path = url.pathname
-    const method = request.method()
-    const payload = request.postData() ? (request.postDataJSON() as Record<string, unknown>) : {}
-    const headers = {
-      'access-control-allow-origin': '*',
-      'access-control-allow-methods': 'GET, HEAD, POST, PATCH, PUT, DELETE, OPTIONS',
-      'access-control-allow-headers': '*',
-      'access-control-expose-headers': 'content-range, x-supabase-api-version',
-      'x-supabase-api-version': '2024-01-01',
-    }
-    const json = (body: unknown, status = 200) => route.fulfill({ status, json: body, headers })
-    if (method === 'OPTIONS') return route.fulfill({ status: 204, headers })
-    calls.push({ path, payload, query: url.searchParams })
-    if (path.endsWith('/token')) {
-      if (url.searchParams.get('grant_type') === 'password' && payload.password !== password)
-        return json({ code: 'invalid_credentials', msg: 'Invalid login credentials' }, 400)
-      return json(token())
-    }
-    if (path.endsWith('/signup')) return json(user)
-    if (path.endsWith('/recover')) return json({})
-    if (path.endsWith('/logout')) return route.fulfill({ status: 204, headers })
-    if (path.endsWith('/user')) return json({ ...user, updated_at: '2026-12-01T00:00:00Z' })
-    if (path.endsWith('/profiles')) {
-      if (method === 'POST') {
-        profile = String(payload.display_name)
-        return route.fulfill({ status: 201, headers })
-      }
-      return json([{ display_name: profile }])
-    }
-    if (path.endsWith('/user_preferences')) {
-      if (method === 'POST') {
-        theme = String(payload.theme)
-        return route.fulfill({ status: 201, headers })
-      }
-      return json([{ theme }])
-    }
-    if (path.startsWith('/rest/v1/')) {
-      if (dashboardError) {
-        await new Promise((resolve) => setTimeout(resolve, 400))
-        return json({ code: 'test_unavailable', message: 'Unavailable' }, 503)
-      }
-      if (method === 'HEAD')
-        return route.fulfill({ status: 200, headers: { ...headers, 'content-range': '*/0' } })
-      return json([])
-    }
-    return json({ code: 'unexpected_mock_request' }, 404)
-  })
-  return calls
-}
-
-async function signIn(page: Page, value = password) {
-  await page.getByLabel('Email address').fill(user.email)
-  await page.getByLabel('Password', { exact: true }).fill(value)
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-}
 
 test('public pages and deep-link refresh have no browser errors', async ({ page }) => {
   const errors: string[] = []
@@ -103,13 +15,11 @@ test('public pages and deep-link refresh have no browser errors', async ({ page 
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Explore computer engineering/ })).toBeVisible()
   await page.getByRole('link', { name: 'Browse laboratories' }).click()
-  await expect(page.getByText('In development', { exact: true })).toHaveCount(4)
-  for (const name of [
-    'Algorithms and Data Structures',
-    'Programming',
-    'Databases',
-    'Digital Circuits',
-  ]) {
+  await expect(page.getByText('In development', { exact: true })).toHaveCount(3)
+  await page.getByRole('link', { name: /Algorithms and Data Structures/ }).click()
+  await expect(page.getByRole('link', { name: 'Bubble Sort' })).toBeVisible()
+  await page.getByRole('link', { name: 'All laboratories' }).click()
+  for (const name of ['Programming', 'Databases', 'Digital Circuits']) {
     await page.getByRole('link', { name: new RegExp(name) }).click()
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
     await page.reload()

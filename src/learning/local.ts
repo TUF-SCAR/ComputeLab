@@ -76,7 +76,7 @@ export async function syncLearningEvents(
   for (const entry of queued) {
     if (signal?.aborted) break
     try {
-      await writeLearningEvent(client, userId, entry.event)
+      await writeLearningEvent(client, userId, entry.event, signal)
     } catch {
       failed.push(entry.id)
       continue

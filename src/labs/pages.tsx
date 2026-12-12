@@ -4,6 +4,7 @@ import { Action, Empty, PageHeading, Tabs } from '../shared/ui'
 import { ExperimentWorkspace } from '../simulation/workspace'
 import { laboratories } from './registry'
 import { LabCards } from './cards'
+import { algorithmExperiments } from './algorithms/catalog'
 
 export function Laboratories() {
   return (
@@ -24,30 +25,57 @@ export function Laboratory() {
         ← All laboratories
       </Link>
       <PageHeading title={lab.name}>{lab.description}</PageHeading>
-      <ExperimentWorkspace
-        stage={
-          <>
-            <Hammer aria-hidden="true" size={22} />
-            <Empty title="This laboratory is in development">
-              Experiments will appear here when they are ready for students.
-            </Empty>
-          </>
-        }
-        instructions={
-          <Tabs
-            label="Laboratory information"
-            tabs={[
-              { id: 'overview', label: 'Overview', content: <p>{lab.focus}</p> },
-              {
-                id: 'experiments',
-                label: 'Experiments',
-                content: <p>No experiments are available yet.</p>,
-              },
-            ]}
-          />
-        }
-      />
+      {lab.id === 'algorithms' ? (
+        <AlgorithmCatalogue />
+      ) : (
+        <ExperimentWorkspace
+          stage={
+            <>
+              <Hammer aria-hidden="true" size={22} />
+              <Empty title="This laboratory is in development">
+                Experiments will appear here when they are ready for students.
+              </Empty>
+            </>
+          }
+          instructions={
+            <Tabs
+              label="Laboratory information"
+              tabs={[
+                { id: 'overview', label: 'Overview', content: <p>{lab.focus}</p> },
+                {
+                  id: 'experiments',
+                  label: 'Experiments',
+                  content: <p>No experiments are available yet.</p>,
+                },
+              ]}
+            />
+          }
+        />
+      )}
     </>
+  )
+}
+
+function AlgorithmCatalogue() {
+  const categories = [...new Set(algorithmExperiments.map((entry) => entry.category))]
+  return (
+    <div className="form-stack">
+      {categories.map((category) => (
+        <section key={category} className="card form-stack">
+          <h2>{category}</h2>
+          <ul className="list-rows">
+            {algorithmExperiments
+              .filter((entry) => entry.category === category)
+              .map((entry) => (
+                <li key={entry.id}>
+                  <Link to={`/laboratories/algorithms/${entry.id}`}>{entry.title}</Link>
+                  <p>{entry.objectives[0]}</p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }
 

@@ -8,10 +8,15 @@ V1 provides the application shell, four laboratory descriptions, account and set
 
 Technical discovery is recorded in the [research overview](research/overview.md) and [reference register](references.md). The [implementation plan](research/implementation-plan.md) defines the proposed schedule, release gates and decisions for the owner.
 
-1. Build the deterministic array and search slice first. Develop the real browser SQLite workflow and the headless digital circuit model in parallel where team availability allows.
-2. Validate the programming runner boundary early. Editable Python depends on verified isolation and mobile recovery. C is the next programming-language priority.
-3. Integrate working experiments with registered objectives, guest support, explicit saves and scoped progress. Exercise keyboard and mobile behavior on the implemented workspaces.
-4. Finalize the minimum release, review licenses and performance, and deploy after approval. Use the December 31 contingency for fixes, not new scope.
-5. Schedule the deferred [UI and UX backlog](research/deferred-ui-ux.md) after functional workspaces stabilize.
+## V3.1 and release sequence
+
+1. The local V3.1 implementation includes the [Algorithms and Data Structures lab](algorithms-lab.md) with 19 experiments, progress, explicit account saves and isolated tests. The owner reviews and commits this work.
+2. Build the minimum browser-local SQLite lab next. Gate release on real query execution, recovery after stopping a busy worker, and clearly labeled query results and explanations.
+3. Build the digital circuit model and its first combinational lessons after SQL. Verify truth tables and diagnostic behavior before broadening the editor.
+4. Validate the future Python runner in its separate static origin. Editable execution depends on verified isolation and mobile recovery. Real execution of fixed instructor-authored Python with editable data is the approved fallback.
+5. Freeze feature scope before final regression checks. Keep December 31 for fixes. Any release before January 1, 2027 depends on completed verification and owner approval. Reassess which workspaces fit the time after each phase.
+6. Schedule the deferred [UI and UX backlog](research/deferred-ui-ux.md) after the functional workspaces stabilize.
+
+This sequence assumes a single implementation stream. See the [approved project decisions](project-decisions.md).
 
 Additional laboratories and an administrator dashboard remain future scope.

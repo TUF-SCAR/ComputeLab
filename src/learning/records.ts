@@ -28,19 +28,21 @@ export async function writeLearningEvent(
   client: AccountClient,
   userId: string,
   event: LearningEvent,
+  signal?: AbortSignal,
 ) {
   const options = { onConflict: 'id', ignoreDuplicates: true }
-  const result =
+  const request =
     event.kind === 'progress'
-      ? await client
+      ? client
           .from('experiment_progress')
           .upsert(
             { ...event.data, user_id: userId },
             { onConflict: 'user_id,lab_id,experiment_id' },
           )
       : event.kind === 'session'
-        ? await client.from('learning_sessions').upsert({ ...event.data, user_id: userId }, options)
-        : await client.from('quiz_attempts').upsert({ ...event.data, user_id: userId }, options)
+        ? client.from('learning_sessions').upsert({ ...event.data, user_id: userId }, options)
+        : client.from('quiz_attempts').upsert({ ...event.data, user_id: userId }, options)
+  const result = await (signal ? request.abortSignal(signal) : request)
   if (result.error) throw result.error
 }
 
@@ -125,14 +127,15 @@ export async function readExperimentProgress(
   userId: string,
   labId: LabId,
   experimentId: string,
+  signal?: AbortSignal,
 ) {
-  const { data, error } = await client
+  const request = client
     .from('experiment_progress')
     .select('*')
     .eq('user_id', userId)
     .eq('lab_id', labId)
     .eq('experiment_id', experimentId)
-    .maybeSingle()
+  const { data, error } = await (signal ? request.abortSignal(signal) : request).maybeSingle()
   if (error) throw error
   return data
 }

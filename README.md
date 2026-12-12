@@ -11,7 +11,7 @@
 
 ## Current status
 
-V1 provides the web application, Supabase account flows, the learning dashboard, and the database and storage foundations. The four public laboratory pages are marked in development. The experiment registry is empty. The project target is completion before January 1, 2027, with zero recurring cost.
+V3.1 publishes 19 interactive [Algorithms and Data Structures experiments](docs/algorithms-lab.md), including sorting, searching, linear structures, trees, heaps and graphs. Guests can run lessons and keep device drafts. Signed-in students can track progress and explicitly save configurations to their accounts. Programming, Databases and Digital Circuits are in development. The project targets an initial release before January 1, 2027, with zero recurring cost.
 
 ## Local development
 
@@ -59,7 +59,7 @@ See [Database schema and authorization](docs/database.md) and the official [Supa
 | `npm run preview`                 | Preview the production build locally                                |
 | `npm audit`                       | Check the dependency tree against npm's current advisory database   |
 
-Playwright can use installed Microsoft Edge. Set `PLAYWRIGHT_CHANNEL=msedge` in the shell before running the suite. Browser tests intercept authentication and database calls and send no real mail.
+Use isolated headless Chromium for the automated suite and Codex Browser for interactive verification under the [approved access rules](docs/project-decisions.md). Browser tests use synthetic authentication and database responses.
 
 ## Render static hosting
 

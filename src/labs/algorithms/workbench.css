@@ -1,0 +1,152 @@
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+.lab-array {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.lab-array li {
+  display: grid;
+  min-width: 3.9rem;
+  text-align: center;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--bg);
+}
+.lab-array li[data-settled='true'] {
+  border-block-end: 3px solid var(--accent);
+}
+.lab-array li[data-active='true'] {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--tint);
+}
+.lab-array li span,
+.lab-phase,
+.lab-metrics dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.lab-array li strong,
+.lab-metrics dd {
+  font-variant-numeric: tabular-nums;
+}
+.lab-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+}
+.lab-metrics dd {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.lab-timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+.lab-timeline input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.lab-code {
+  list-style: decimal;
+  padding-left: 1.8rem;
+  overflow-wrap: anywhere;
+}
+.lab-code li {
+  padding: 0.22rem 0.4rem;
+}
+.lab-code li[aria-current='step'] {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--tint);
+}
+.lab-phase {
+  font-weight: 600;
+}
+.lab-diagram {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+.lab-edge {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.lab-node circle {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.lab-node text {
+  fill: var(--ink);
+  font-size: 13px;
+}
+.lab-node[data-active='true'] circle {
+  fill: var(--tint);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.lab-node[data-visited='true']:not([data-active='true']) circle {
+  fill: var(--tint);
+  stroke: var(--accent);
+}
+.lab-edge[data-highlighted='true'] {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.lab-edge-label {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4;
+  font-size: 13px;
+}
+.lab-state-table {
+  width: 100%;
+  text-align: left;
+}
+.lab-comparison {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.lab-state-table th,
+.lab-state-table td,
+.lab-state-table caption {
+  padding: 0.35rem 0.55rem;
+}
+.lab-state-table th,
+.lab-state-table td {
+  border-bottom: 1px solid var(--border);
+}
+.lab-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.field textarea {
+  max-width: 100%;
+  resize: vertical;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: monospace;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-array *,
+  .lab-timeline *,
+  .lab-code * {
+    animation: none;
+    transition: none;
+  }
+}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../auth/context'
 import { useAccountQuery } from '../account/query'
 import type { AccountClient } from '../account/query'
-import { experiments, laboratories } from '../labs/registry'
+import { experiments, findExperiment, laboratories } from '../labs/registry'
 import {
   Action,
   Button,
@@ -263,6 +263,15 @@ export function SavedExperiments() {
                       {laboratories.find((lab) => lab.id === item.lab_id)?.name ?? item.lab_id} ·{' '}
                       {new Date(item.updated_at).toLocaleDateString()}
                     </p>
+                    {item.lab_id === 'algorithms' &&
+                      findExperiment('algorithms', item.experiment_id) && (
+                        <Action
+                          to={`/laboratories/algorithms/${item.experiment_id}?saved=${encodeURIComponent(item.id)}`}
+                          secondary
+                        >
+                          Open configuration
+                        </Action>
+                      )}
                   </div>
                   {deleting === item.id ? (
                     <span role="status">Removing…</span>
