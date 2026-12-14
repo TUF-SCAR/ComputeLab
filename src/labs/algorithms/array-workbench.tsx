@@ -15,6 +15,7 @@ import { useExperimentLearning } from './use-learning'
 import type { Learning } from './use-learning'
 import { TreeDiagram } from './tree-diagram'
 import { SortComparison } from './sort-comparison'
+import { ArrayLesson } from './array-lesson'
 
 const examples = [
   ['Mixed values', [5, -2, 8, 1, 4]],
@@ -184,6 +185,7 @@ export function ArrayWorkbench({
           instructions={<ArrayInstructions id={id} active={-1} />}
         />
       )}
+      <ArrayLesson id={id} />
       {execution && !isSearching(id) && (
         <SortComparison
           key={`comparison:${execution.sequence}`}
@@ -372,15 +374,9 @@ function ArrayInstructions({ id, active }: { id: ArrayExperimentId; active: numb
   const lesson = arrayEducation[id]
   return (
     <div className="form-stack">
-      <h2>How it works</h2>
-      <p>{lesson.detail}</p>
-      <p>
-        {lesson.properties} {lesson.complexity}
-      </p>
       <p>
         Each comparison checks two keys or a key and the target. An exchange counts as one swap and
         two writes. Shifts and inserts each count as one write. Playback does not add operations.
-        Complexity describes the algorithm, while replay retains extra snapshots.
       </p>
       <Pseudocode lines={lesson.code} active={active} />
     </div>

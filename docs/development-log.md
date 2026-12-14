@@ -1,5 +1,10 @@
 # Development log
 
+## December 14, 2026
+
+- Added Learn, Implementation and Practice tabs to the eight array lessons. Each includes copyable C and Python functions and three original exam-style questions with answer explanations. Guided checkpoints and the simulation engines continue to use the V3.1 flow.
+- Recorded the owner's authorization to commit and push verified changes directly to `main` in the [project decisions](project-decisions.md).
+
 ## December 12, 2026
 
 - Implemented the Algorithms and Data Structures lab in successive array, expanded sorting, linear structure, tree and heap, and graph stages. Added shared trace playback, operation comparisons, checkpoints and recursion views.

@@ -4,6 +4,52 @@ import { anotherUser, mockApi, password, signIn, user } from './mock-api'
 
 const lab = '/laboratories/algorithms'
 
+test('array study tabs switch and copy code, explain both answers, and leave progress unchanged', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  let copied = ''
+  await page.exposeFunction('captureCode', (code: string) => {
+    copied = code
+  })
+  await page.addInitScript(() => {
+    const capture = (window as unknown as { captureCode: (code: string) => Promise<void> })
+      .captureCode
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: capture } })
+  })
+  await page.goto(missingConfigUrl + lab + '/bubble-sort')
+  await expect(page.getByText('Why it works', { exact: true })).toBeVisible()
+  const learn = page.getByRole('tab', { name: 'Learn' })
+  await learn.focus()
+  await learn.press('ArrowRight')
+  const implementation = page.getByRole('tabpanel', { name: 'Implementation' })
+  await expect(implementation.getByLabel('C example code')).toContainText('void bubble_sort')
+  await implementation.getByLabel('Language').selectOption('python')
+  const code = implementation.getByLabel('Python example code')
+  await expect(code).toContainText('def bubble_sort')
+  await implementation.getByRole('button', { name: 'Copy code' }).click()
+  await expect(implementation.getByRole('status')).toHaveText('Python code copied.')
+  expect(copied).toBe(await code.textContent())
+  expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(360)
+
+  await page.getByRole('tab', { name: 'Practice' }).click()
+  const practice = page.getByRole('tabpanel', { name: 'Practice' })
+  await expect(practice.getByRole('group')).toHaveCount(3)
+  const first = practice.getByRole('group', { name: /first full pass/ })
+  await first.getByRole('radio', { name: '[1, 2, 3, 4]', exact: true }).check()
+  await first.getByRole('button').click()
+  await expect(first.getByRole('status')).toContainText('Incorrect. The 4 moves past')
+  await first.getByRole('radio', { name: '[1, 3, 2, 4]', exact: true }).check()
+  await first.getByRole('button').click()
+  await expect(first.getByRole('status')).toContainText('Correct. The 4 moves past')
+  await expect(page.getByText('Completed for this profile.')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Load challenge' }).click()
+  await page.getByRole('button', { name: 'End', exact: true }).click()
+  await page.getByLabel(/final zero-based index/).fill('2')
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click()
+  await expect(page.getByText('Completed for this profile.')).toBeVisible()
+})
+
 test('a fresh device sees existing account completion without recording a new visit', async ({
   page,
 }) => {

@@ -113,6 +113,14 @@
   width: 100%;
   text-align: left;
 }
+.lab-example-code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--bg);
+}
 .lab-comparison {
   display: grid;
   gap: 0.75rem;
