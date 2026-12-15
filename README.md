@@ -11,7 +11,7 @@
 
 ## Current status
 
-V3.2 includes 19 [Algorithms and Data Structures experiments](docs/algorithms-lab.md) and eight [Databases and SQL lessons](docs/database-lab.md). SQLite runs in the browser on fictional data. Guests can run lessons and keep device drafts. Signed-in students can track progress and explicitly save configurations to their accounts. Programming and Digital Circuits are in development. The project targets an initial release before January 1, 2027, with zero recurring cost.
+V3.3 includes 19 [Algorithms and Data Structures experiments](docs/algorithms-lab.md), eight [Databases and SQL lessons](docs/database-lab.md), and 24 [Digital Circuits lessons](docs/digital-circuits-lab.md) plus a free-form circuit sandbox. Guests can run lessons and keep device drafts. Signed-in students can track progress and explicitly save configurations to their accounts. Programming is in development. The project targets an initial release before January 1, 2027, with zero recurring cost.
 
 ## Local development
 

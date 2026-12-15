@@ -8,11 +8,11 @@ V1 provides the application shell, four laboratory descriptions, account and set
 
 Technical discovery is recorded in the [research overview](research/overview.md) and [reference register](references.md). The [implementation plan](research/implementation-plan.md) defines the proposed schedule, release gates and decisions for the owner.
 
-## V3.2 and release sequence
+## V3.3 and release sequence
 
 1. The local V3.1 implementation includes the [Algorithms and Data Structures lab](algorithms-lab.md) with 19 experiments, progress, explicit account saves and isolated tests. The owner reviews and commits this work.
 2. V3.2 establishes the [educational code standards](educational-code-standards.md) and adds the [browser-local SQLite lab](database-lab.md). Check real execution, worker recovery, and result and walkthrough labeling before release.
-3. Build the digital circuit model and its first combinational lessons after SQL. Verify truth tables and diagnostic behavior before broadening the editor.
+3. V3.3 adds the [Digital Circuits laboratory](digital-circuits-lab.md) with the one-bit constructor, combinational lessons, truth tables and verified construction challenges. Sequential circuits require their own engine and testing gate.
 4. Validate the future Python runner in its separate static origin. Editable execution depends on verified isolation and mobile recovery. Real execution of fixed instructor-authored Python with editable data is the approved fallback.
 5. Freeze feature scope before final regression checks. Keep December 31 for fixes. Any release before January 1, 2027 depends on completed verification and owner approval. Reassess which workspaces fit the time after each phase.
 6. Schedule the deferred [UI and UX backlog](research/deferred-ui-ux.md) after the functional workspaces stabilize.

@@ -29,7 +29,9 @@ export function learningSummary(
   }
 
   function completion(labId?: LabId) {
-    const entries = labId ? published.filter((entry) => entry.labId === labId) : published
+    const entries = published.filter(
+      (entry) => entry.scored !== false && (!labId || entry.labId === labId),
+    )
     const count = entries.filter((entry) => completedKeys.has(`${entry.labId}/${entry.id}`)).length
     return {
       count,

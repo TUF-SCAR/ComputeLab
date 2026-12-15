@@ -2,6 +2,7 @@
 
 ## December 15, 2026
 
+- Implemented the [Digital Circuits laboratory](digital-circuits-lab.md) with an editable TypeScript and SVG constructor, real truth tables, 24 guided lessons, and an unscored sandbox. Added construction checks, exam-style practice, device drafts and confirmed account saves.
 - Established beginner-friendly educational code standards and rewrote the eight array lessons' C and Python examples as complete programs with expected output. Added a reproducible verifier for the displayed source and behavior.
 - Recorded the owner's research and implementation responsibilities in the [project decisions](project-decisions.md).
 - Implemented eight [SQLite lessons](database-lab.md) with a fictional seed, isolated worker execution, native result and schema views, logical walkthroughs and query plans. Integrated device drafts, explicit account saves and learning checkpoints with the existing infrastructure.

@@ -1,6 +1,7 @@
 import { Binary, Braces, CircuitBoard, Database } from 'lucide-react'
 import { algorithmExperiments } from './algorithms/catalog'
 import { sqlExperiments } from './databases/catalog'
+import { circuitExperiments } from './circuits/catalog'
 
 export const laboratories = [
   {
@@ -45,6 +46,7 @@ export interface ExperimentDefinition {
   id: string
   title: string
   objectives: readonly string[]
+  scored?: boolean
   configurationVersion: number
   validateConfiguration: (value: unknown) => boolean
 }
@@ -52,6 +54,7 @@ export interface ExperimentDefinition {
 export const experiments: readonly ExperimentDefinition[] = [
   ...algorithmExperiments,
   ...sqlExperiments,
+  ...circuitExperiments,
 ]
 export function findExperiment(labId: LabId, experimentId: string) {
   return experiments.find((entry) => entry.labId === labId && entry.id === experimentId)

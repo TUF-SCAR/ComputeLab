@@ -6,6 +6,7 @@ import { laboratories } from './registry'
 import { LabCards } from './cards'
 import { algorithmExperiments } from './algorithms/catalog'
 import { sqlExperiments } from './databases/catalog'
+import { circuitExperiments } from './circuits/catalog'
 
 export function Laboratories() {
   return (
@@ -41,6 +42,8 @@ export function Laboratory() {
             ))}
           </ul>
         </section>
+      ) : lab.id === 'digital-circuits' ? (
+        <CircuitCatalogue />
       ) : (
         <ExperimentWorkspace
           stage={
@@ -67,6 +70,34 @@ export function Laboratory() {
         />
       )}
     </>
+  )
+}
+
+function CircuitCatalogue() {
+  const categories = [...new Set(circuitExperiments.map((entry) => entry.category))]
+  return (
+    <div className="form-stack">
+      {categories.map((category) => (
+        <section key={category} className="card form-stack">
+          <h2>{category}</h2>
+          <ul className="list-rows">
+            {circuitExperiments
+              .filter((entry) => entry.category === category)
+              .map((experiment) => (
+                <li key={experiment.id}>
+                  <Link to={`/laboratories/digital-circuits/${experiment.id}`}>
+                    {experiment.title}
+                  </Link>
+                  <p>
+                    {experiment.objectives[0] ??
+                      'Start with an empty board and build your own circuit.'}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   )
 }
 

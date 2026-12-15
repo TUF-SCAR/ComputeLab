@@ -124,14 +124,17 @@ test('SQL account saves require consent and progress can retry independently of 
   expect(metadata()).toHaveLength(0)
   await page.getByRole('button', { name: 'Execute SQL' }).click()
   await page.getByRole('tab', { name: 'Practice' }).click()
+  await expect.poll(() => metadata().length).toBeGreaterThan(0)
+  await page.context().setOffline(true)
   await page.getByLabel('What mark is in the first result row?').fill('88')
   await page.getByRole('button', { name: 'Check answer', exact: true }).click()
   await expect(page.getByText('Completed for this profile.')).toBeVisible()
   await expect.poll(() => metadata().length).toBeGreaterThan(0)
   expect(metadata()[0]?.payload).not.toHaveProperty('configuration')
   expect(JSON.stringify(metadata()[0]?.payload)).not.toContain('SELECT')
+  await expect(page.getByRole('button', { name: 'Retry progress sync' })).toBeVisible()
   fails = false
-  await page.getByRole('button', { name: 'Retry progress sync' }).click()
+  await page.context().setOffline(false)
   await expect.poll(() => metadata().some((call) => call.payload.completed_at)).toBe(true)
   await expect(page.getByRole('button', { name: 'Retry progress sync' })).toHaveCount(0)
   const authored = 'SELECT 17 AS account_value;'
