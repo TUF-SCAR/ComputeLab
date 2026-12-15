@@ -45,6 +45,8 @@ See [Database schema and authorization](docs/database.md) and the official [Supa
 
 ## Checks and production build
 
+Follow the [educational code standards](docs/educational-code-standards.md) for student-facing examples. Run `python scripts/verify-educational-code.py` with Node.js 24, Python 3 and GCC or Clang to verify the displayed C and Python programs. Set `CC` to select the compiler.
+
 | Command                           | Purpose                                                             |
 | --------------------------------- | ------------------------------------------------------------------- |
 | `npm run lint`                    | Lint source, scripts, configuration, and tests                      |

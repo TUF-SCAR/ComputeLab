@@ -24,6 +24,8 @@ test('array study tabs switch and copy code, explain both answers, and leave pro
   await learn.press('ArrowRight')
   const implementation = page.getByRole('tabpanel', { name: 'Implementation' })
   await expect(implementation.getByLabel('C example code')).toContainText('void bubble_sort')
+  await expect(implementation.getByLabel('C example code')).toContainText('int main(void)')
+  await expect(implementation.getByText('[-1, 2, 4, 4]', { exact: true })).toBeVisible()
   await implementation.getByLabel('Language').selectOption('python')
   const code = implementation.getByLabel('Python example code')
   await expect(code).toContainText('def bubble_sort')

@@ -1,5 +1,10 @@
 # Development log
 
+## December 15, 2026
+
+- Established beginner-friendly educational code standards and rewrote the eight array lessons' C and Python examples as complete programs with expected output. Added a reproducible verifier for the displayed source and behavior.
+- Recorded the owner's research and implementation responsibilities in the [project decisions](project-decisions.md).
+
 ## December 14, 2026
 
 - Added Learn, Implementation and Practice tabs to the eight array lessons. Each includes copyable C and Python functions and three original exam-style questions with answer explanations. Guided checkpoints and the simulation engines continue to use the V3.1 flow.

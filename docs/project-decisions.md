@@ -1,6 +1,9 @@
 # Approved project decisions
 
-These decisions reflect the owner's approvals for V3.1 and V3.1.1.
+These decisions reflect the owner's approvals through V3.2.
+
+- The owner's research assistant handles external research, educational standards, feature selection and preliminary planning. Codex implements, verifies, debugs and deploys. Limit new research to a specific implementation, dependency, security, licensing or compatibility question that the approved research or local tests cannot resolve.
+- Use the [educational code standards](educational-code-standards.md) for all ComputeLab-authored teaching material. Keep learner-authored inputs intact.
 
 - Build the essential Algorithms and Data Structures experiments first, then add expanded sorting, linear structures, trees, heaps, graphs and learning features as each stage passes its checks.
 - Keep private experiment drafts device-local by default. Require an explicit, confirmed save before synchronizing a configuration to an account. Learning metadata follows the existing progress and quiz flow.

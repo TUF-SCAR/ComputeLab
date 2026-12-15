@@ -90,6 +90,7 @@ export function ArrayLesson({ id }: { id: ArrayExperimentId }) {
 
 function Implementation({ id }: { id: ArrayExperimentId }) {
   const [language, setLanguage] = useState<'c' | 'python'>('c')
+  const example = arrayExamples[id]
   const searching = id === 'linear-search' || id === 'binary-search'
   return (
     <div className="form-stack">
@@ -121,9 +122,12 @@ function Implementation({ id }: { id: ArrayExperimentId }) {
       </label>
       <CodeExample
         key={language}
-        code={arrayExamples[id][language]}
+        code={example[language]}
         language={language === 'c' ? 'C' : 'Python'}
       />
+      <p>
+        Expected output <code>{example.output}</code>
+      </p>
     </div>
   )
 }
