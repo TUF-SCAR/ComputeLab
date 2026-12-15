@@ -5,6 +5,7 @@ import { ExperimentWorkspace } from '../simulation/workspace'
 import { laboratories } from './registry'
 import { LabCards } from './cards'
 import { algorithmExperiments } from './algorithms/catalog'
+import { sqlExperiments } from './databases/catalog'
 
 export function Laboratories() {
   return (
@@ -27,6 +28,19 @@ export function Laboratory() {
       <PageHeading title={lab.name}>{lab.description}</PageHeading>
       {lab.id === 'algorithms' ? (
         <AlgorithmCatalogue />
+      ) : lab.id === 'databases' ? (
+        <section className="card form-stack">
+          <h2>SQLite experiments</h2>
+          <p>Run SQL locally on a fictional college database.</p>
+          <ul className="list-rows">
+            {sqlExperiments.map((experiment) => (
+              <li key={experiment.id}>
+                <Link to={`/laboratories/databases/${experiment.id}`}>{experiment.title}</Link>
+                <p>{experiment.objectives[0]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : (
         <ExperimentWorkspace
           stage={

@@ -15,11 +15,14 @@ test('public pages and deep-link refresh have no browser errors', async ({ page 
   await page.goto('/')
   await expect(page.getByRole('heading', { name: /Explore computer engineering/ })).toBeVisible()
   await page.getByRole('link', { name: 'Browse laboratories' }).click()
-  await expect(page.getByText('In development', { exact: true })).toHaveCount(3)
+  await expect(page.getByText('In development', { exact: true })).toHaveCount(2)
   await page.getByRole('link', { name: /Algorithms and Data Structures/ }).click()
   await expect(page.getByRole('link', { name: 'Bubble Sort' })).toBeVisible()
   await page.getByRole('link', { name: 'All laboratories' }).click()
-  for (const name of ['Programming', 'Databases', 'Digital Circuits']) {
+  await page.getByRole('link', { name: /Databases/ }).click()
+  await expect(page.getByRole('link', { name: 'Filter rows' })).toBeVisible()
+  await page.getByRole('link', { name: 'All laboratories' }).click()
+  for (const name of ['Programming', 'Digital Circuits']) {
     await page.getByRole('link', { name: new RegExp(name) }).click()
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
     await page.reload()

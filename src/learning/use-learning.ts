@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from '../../auth/context'
-import { createActivityClock } from '../../learning/activity'
-import { localDrafts, queueLearningEvent, syncLearningEvents } from '../../learning/local'
-import { readExperimentProgress } from '../../learning/records'
-import type { LearningEvent } from '../../learning/records'
-import { record } from './inputs'
+import { useAuth } from '../auth/context'
+import { createActivityClock } from './activity'
+import { localDrafts, queueLearningEvent, syncLearningEvents } from './local'
+import { readExperimentProgress } from './records'
+import type { LearningEvent } from './records'
+import type { LabId } from '../labs/registry'
 
 type Completion = { startedAt: string; lastAt: string; completedAt: string | null }
 type Status = '' | 'pending' | 'saved' | 'error'
 const checkpointMs = 15_000
 
-export function useExperimentLearning(experimentId: string) {
+export function useExperimentLearning(experimentId: string, labId: LabId = 'algorithms') {
   const { client, session } = useAuth()
   const owner = session?.user.id
   const [done, setDone] = useState(false)
@@ -22,8 +22,8 @@ export function useExperimentLearning(experimentId: string) {
   } | null>(null)
 
   useEffect(() => {
-    const storageKey = `progress:${owner ?? 'guest'}:algorithms:${experimentId}`
-    const identity = { lab_id: 'algorithms', experiment_id: experimentId }
+    const storageKey = `progress:${owner ?? 'guest'}:${labId}:${experimentId}`
+    const identity = { lab_id: labId, experiment_id: experimentId }
     const clock = createActivityClock()
     const controller = new AbortController()
     let active = true
@@ -41,7 +41,7 @@ export function useExperimentLearning(experimentId: string) {
       .read(storageKey)
       .then((draft) => {
         const prior = draft?.configuration
-        if (!active || !record(prior)) return
+        if (!active || !prior || typeof prior !== 'object' || Array.isArray(prior)) return
         if (typeof prior.startedAt !== 'string' || typeof prior.lastAt !== 'string') return
         const completedAt = typeof prior.completedAt === 'string' ? prior.completedAt : null
         remember({ startedAt: prior.startedAt, lastAt: prior.lastAt, completedAt })
@@ -70,7 +70,7 @@ export function useExperimentLearning(experimentId: string) {
     function readRemote() {
       if (!client || !owner || !navigator.onLine || remoteChecked) return
       remoteChecked = true
-      void readExperimentProgress(client, owner, 'algorithms', experimentId, controller.signal)
+      void readExperimentProgress(client, owner, labId, experimentId, controller.signal)
         .then((row) => {
           if (active && row)
             remember({
@@ -182,7 +182,7 @@ export function useExperimentLearning(experimentId: string) {
         kind: 'quiz',
         data: {
           id: crypto.randomUUID(),
-          lab_id: 'algorithms',
+          lab_id: labId,
           quiz_id: `${experimentId}-checkpoint`,
           total_questions: 1,
           correct_answers: correct ? 1 : 0,
@@ -223,7 +223,7 @@ export function useExperimentLearning(experimentId: string) {
       window.removeEventListener('pagehide', pageHide)
       pageHide()
     }
-  }, [client, owner, experimentId])
+  }, [client, owner, experimentId, labId])
 
   return {
     done,

@@ -5,14 +5,15 @@ import { Playback, usePlayback } from '../../simulation/playback'
 import { Button, Field, Notice } from '../../shared/ui'
 import type { Json } from '../../supabase/types'
 import type { ExperimentDefinition } from '../registry'
-import { Checkpoint, Pseudocode, SaveConfiguration } from './experiment-tools'
+import { Checkpoint, SaveConfiguration } from '../../learning/experiment-tools'
+import { Pseudocode } from './pseudocode'
 import { graphExamples, MAX_EDGES, MAX_VERTICES, parseGraph, validGraph } from './graph-input'
 import type { GraphId, GraphInput } from './graph-input'
 import { runGraph } from './graph-engine'
 import type { GraphRun } from './graph-engine'
 import { GraphDiagram } from './graph-view'
-import { useExperimentLearning } from './use-learning'
-import type { Learning } from './use-learning'
+import { useExperimentLearning } from '../../learning/use-learning'
+import type { Learning } from '../../learning/use-learning'
 
 const graphEducation = {
   'breadth-first-search': {

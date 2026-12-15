@@ -5,11 +5,12 @@ import { Playback, usePlayback } from '../../simulation/playback'
 import { Button, Field, Notice } from '../../shared/ui'
 import type { Json } from '../../supabase/types'
 import type { ExperimentDefinition } from '../registry'
-import { Checkpoint, Pseudocode, SaveConfiguration } from './experiment-tools'
+import { Checkpoint, SaveConfiguration } from '../../learning/experiment-tools'
+import { Pseudocode } from './pseudocode'
 import { MAX_ITEMS, parseInteger, parseValues } from './inputs'
 import type { LinearInput } from './linear-config'
 import type { Operation, OperationResult, OperationSpec } from './operations'
-import { useExperimentLearning } from './use-learning'
+import { useExperimentLearning } from '../../learning/use-learning'
 
 export type StructureModel<State> = {
   create(input: LinearInput): State

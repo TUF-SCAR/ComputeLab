@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode, FormEvent } from 'react'
-import { useAuth } from '../../auth/context'
-import { localDrafts } from '../../learning/local'
-import { loadSavedConfiguration, saveExperiment, validConfiguration } from '../../learning/records'
-import type { Json } from '../../supabase/types'
-import type { ExperimentDefinition } from '../registry'
-import { Button, ConfirmDialog, Field, Loading, Notice } from '../../shared/ui'
+import { useAuth } from '../auth/context'
+import { localDrafts } from './local'
+import { loadSavedConfiguration, saveExperiment, validConfiguration } from './records'
+import type { Json } from '../supabase/types'
+import type { ExperimentDefinition } from '../labs/registry'
+import { Button, ConfirmDialog, Field, Loading, Notice } from '../shared/ui'
 import type { Learning } from './use-learning'
 
 type DraftResult = { configuration: Json | undefined; warning?: string }
@@ -21,8 +21,8 @@ export function DraftSource({
 }) {
   const { client, session } = useAuth()
   const owner = session?.user.id
-  const { id, configurationVersion } = experiment
-  const key = `draft:${owner ?? 'guest'}:algorithms:${id}`
+  const { id, labId, configurationVersion } = experiment
+  const key = `draft:${owner ?? 'guest'}:${labId}:${id}`
   const [result, setResult] = useState<DraftResult>()
   const [storeFailed, setStoreFailed] = useState(false)
 
@@ -40,7 +40,7 @@ export function DraftSource({
             throw new Error('Invalid account save request.')
           }
           const saved = await loadSavedConfiguration(client, owner, savedId)
-          if (!saved || saved.lab_id !== 'algorithms' || saved.experiment_id !== id) {
+          if (!saved || saved.lab_id !== labId || saved.experiment_id !== id) {
             throw new Error('This save does not belong to the experiment.')
           }
           return { configuration: saved.configuration ?? undefined }
@@ -52,7 +52,7 @@ export function DraftSource({
       try {
         const draft = await localDrafts.read(key)
         const configuration =
-          draft && validConfiguration('algorithms', id, draft.version, draft.configuration)
+          draft && validConfiguration(labId, id, draft.version, draft.configuration)
             ? draft.configuration
             : undefined
         if (draft && configuration === undefined)
@@ -71,10 +71,10 @@ export function DraftSource({
     return () => {
       active = false
     }
-  }, [client, owner, id, key, savedId])
+  }, [client, owner, id, key, savedId, labId])
 
   function store(configuration: Json) {
-    if (!validConfiguration('algorithms', id, configurationVersion, configuration)) return
+    if (!validConfiguration(labId, id, configurationVersion, configuration)) return
     void localDrafts
       .save(key, { version: configurationVersion, configuration, updatedAt: Date.now() })
       .then(() => setStoreFailed(false))
@@ -96,9 +96,11 @@ export function DraftSource({
 export function SaveConfiguration({
   experiment,
   configuration,
+  consent = 'This uploads the applied values and settings to your account. Learning results sync separately.',
 }: {
   experiment: ExperimentDefinition
   configuration: Json | null
+  consent?: string
 }) {
   const { client, session } = useAuth()
   const [notice, setNotice] = useState('')
@@ -117,7 +119,7 @@ export function SaveConfiguration({
     try {
       await saveExperiment(client, session.user.id, {
         id: request.current.id,
-        labId: 'algorithms',
+        labId: experiment.labId,
         experimentId: experiment.id,
         title: experiment.title,
         version: experiment.configurationVersion,
@@ -143,8 +145,7 @@ export function SaveConfiguration({
             void save()
           }}
         >
-          This uploads the applied values and settings to your account. Learning results sync
-          separately.
+          {consent}
         </ConfirmDialog>
       )}
       {session && !configuration && <p>Apply a valid configuration to enable account saving.</p>}
@@ -162,6 +163,7 @@ export function Checkpoint({
   onLoad,
   learning,
   loadLabel = 'Load challenge',
+  explanation,
 }: {
   objective: string
   prompt: string
@@ -169,6 +171,7 @@ export function Checkpoint({
   onLoad: () => void
   learning: Learning
   loadLabel?: string
+  explanation?: string
 }) {
   const [message, setMessage] = useState('')
   const [correct, setCorrect] = useState(false)
@@ -185,9 +188,14 @@ export function Checkpoint({
     learning.answer(passed)
     setCorrect(passed)
     setMessage(
-      passed
-        ? 'Correct. Learning objective completed.'
-        : 'Try again. Check the observed state or result.',
+      [
+        passed
+          ? 'Correct. Learning objective completed.'
+          : 'Try again. Check the observed state or result.',
+        explanation,
+      ]
+        .filter(Boolean)
+        .join(' '),
     )
   }
   return (
@@ -222,21 +230,6 @@ export function Checkpoint({
       {learning.status === 'error' && (
         <Notice error>Progress storage is unavailable. The experiment is still usable.</Notice>
       )}
-    </section>
-  )
-}
-
-export function Pseudocode({ lines, active }: { lines: readonly string[]; active: number }) {
-  return (
-    <section className="form-stack">
-      <h2>Pseudocode</h2>
-      <ol className="lab-code">
-        {lines.map((line, i) => (
-          <li key={i} aria-current={active === i ? 'step' : undefined}>
-            <code>{line}</code>
-          </li>
-        ))}
-      </ol>
     </section>
   )
 }
